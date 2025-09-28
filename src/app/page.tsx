@@ -1,103 +1,112 @@
-import Image from "next/image";
+// src/app/sportscars/page.tsx
 
-export default function Home() {
+type Car = {
+  name: string;
+  power: string;
+  speed: string;
+  price: string;
+  image: string;
+};
+
+const cars: Car[] = [
+  {
+    name: "Ford Mustang GT",
+    power: "450 hp",
+    speed: "250 km/h",
+    price: "$42,000",
+    image:
+      "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "Ferrari 488 GTB",
+    power: "661 hp",
+    speed: "330 km/h",
+    price: "$280,000",
+    image:
+      "ferrari.jpeg",
+  },
+  {
+    name: "Lamborghini Aventador",
+    power: "730 hp",
+    speed: "350 km/h",
+    price: "$393,000",
+    image:
+      "La.jpeg",
+  },
+  {
+    name: "Porsche 911 Turbo S",
+    power: "640 hp",
+    speed: "330 km/h",
+    price: "$204,000",
+    image:
+      "prrsche.webp",
+  },
+  {
+    name: "McLaren 720S",
+    power: "710 hp",
+    speed: "341 km/h",
+    price: "$299,000",
+    image:
+      "Mc.webp",
+  },
+  {
+    name: "Bugatti Chiron",
+    power: "1500 hp",
+    speed: "420 km/h",
+    price: "$3,000,000",
+    image:
+      "Bugatti.webp",
+  },
+];
+
+export default function SportsCarsPage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 py-12 px-6">
+      {/* Heading */}
+      <h1 className="text-4xl font-extrabold text-center text-gray-800 mb-12">
+        🚗 Sports Cars Collection
+      </h1>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      {/* Cars Grid */}
+      <section className="max-w-7xl mx-auto grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        {cars.map((car, i) => (
+          <div
+            key={i}
+            className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+            {/* Image auto lag rahi hai name ke hisaab se */}
+            <img
+              src={car.image}
+              alt={car.name}
+              className="w-full h-56 object-cover"
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+            {/* Details below */}
+            <div className="p-6">
+              <h2 className="text-2xl font-bold text-gray-800">{car.name}</h2>
+              <div className="mt-3 space-y-1 text-gray-600">
+                <p>
+                  <span className="font-semibold">Power:</span> {car.power}
+                </p>
+                <p>
+                  <span className="font-semibold">Top Speed:</span> {car.speed}
+                </p>
+                <p>
+                  <span className="font-semibold">Price:</span> {car.price}
+                </p>
+              </div>
+              <button className="mt-6 w-full py-3 rounded-lg bg-gradient-to-r from-red-600 to-orange-500 text-white font-semibold shadow hover:opacity-90 transition">
+                View Details
+              </button>
+            </div>
+          </div>
+        ))}
+      </section>
+
+      {/* Footer */}
+      <footer className="text-center mt-16 text-gray-600">
+        © {new Date().getFullYear()} Sports Cars Showcase. All rights reserved.
       </footer>
-    </div>
+    </main>
   );
 }
